@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Food Delivery Manager</title>
+
+    <!-- Icons -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+<header>
+    <img src="https://t4.ftcdn.net/jpg/03/61/86/91/360_F_361869194_7JGmIOSj2iUNi0AYoVhVyhKvaN6PkOah.jpg" alt="Food Banner">
+    <h1>Online Food Delivery Order Manager</h1>
+</header>
+
+<!-- ADD ORDER -->
+<section class="box">
+    <h2>Add New Order</h2>
+
+    <input type="number" id="oid" placeholder="Order ID">
+    <input type="text" id="rname" placeholder="Restaurant Name">
+    <input type="number" id="count" placeholder="Number of Items">
+    <input type="number" id="dist" placeholder="Delivery Distance (KM)">
+
+    <label>
+        <input type="checkbox" id="paidStatus"> Paid
+    </label>
+
+    <br><br>
+    <button onclick="createOrder()">
+        <i class="fa fa-plus"></i> Add Order
+    </button>
+</section>
+
+<!-- VIEW ORDERS -->
+<section class="box">
+    <h2>Orders List</h2>
+    <button onclick="showOrders()">View All Orders</button>
+    <div id="orderContainer"></div>
+</section>
+
+<!-- FILTER & ASSIGN -->
+<section class="box">
+    <h2>Filter & Assign Delivery</h2>
+
+    <select id="payFilter">
+        <option value="false">Unpaid</option>
+        <option value="true">Paid</option>
+    </select>
+
+    <input type="number" id="limit" placeholder="Max Distance (KM)">
+
+    <br><br>
+
+    <button onclick="applyFilter()">Filter</button>
+    <button onclick="assignNearest()">
+        <i class="fa fa-motorcycle"></i> Assign Delivery
+    </button>
+
+    <div id="result"></div>
+</section>
+
+<script src="index.js"></script>
+</body>
+</html>
